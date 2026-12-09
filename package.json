@@ -1,7 +1,7 @@
 {
   "name": "@vybase/mcp",
-  "version": "0.1.0",
-  "description": "Model Context Protocol server for Vybase: lets AI coding tools create projects, configure auth, inspect users and deploy sites.",
+  "version": "0.1.1",
+  "description": "Vybase MCP server: lets Claude, ChatGPT, Cursor and other AI tools set up sign-in, hosting, database, storage, functions, email and Android apps in your Vybase account. Backend and hosting platform by Zyvraon.",
   "type": "module",
   "bin": {
     "vybase-mcp": "dist/index.js"
@@ -29,5 +29,24 @@
     "type": "git",
     "url": "git+https://github.com/vybase/mcp.git"
   },
-  "homepage": "https://github.com/vybase/mcp"
+  "homepage": "https://vybase.zyvraone.site",
+  "keywords": [
+    "ai-agent",
+    "authentication",
+    "backend",
+    "claude",
+    "cursor",
+    "database",
+    "firebase-alternative",
+    "hosting",
+    "mcp",
+    "model-context-protocol",
+    "serverless",
+    "supabase-alternative",
+    "vybase",
+    "zyvraon"
+  ],
+  "bugs": {
+    "url": "https://github.com/vybase/mcp/issues"
+  }
 }
