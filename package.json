@@ -1,7 +1,7 @@
 {
   "name": "@vybase/mcp",
   "version": "0.1.1",
-  "description": "Vybase MCP server: lets Claude, ChatGPT, Cursor and other AI tools set up sign-in, hosting, database, storage, functions, email and Android apps in your Vybase account. Backend and hosting platform by Zyvraon.",
+  "description": "Connect an AI coding assistant to Vybase projects using the Model Context Protocol.",
   "type": "module",
   "bin": {
     "vybase-mcp": "dist/index.js"
@@ -29,7 +29,7 @@
     "type": "git",
     "url": "git+https://github.com/vybase/mcp.git"
   },
-  "homepage": "https://vybase.zyvraone.site",
+  "homepage": "https://docs.vybase.in/ai-mcp/",
   "keywords": [
     "ai-agent",
     "authentication",

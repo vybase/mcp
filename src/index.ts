@@ -14,7 +14,7 @@ import { collectSiteFiles, findOutputDir } from "./management/node.js";
 import { z } from "zod";
 
 const token = process.env.VYBASE_ACCESS_TOKEN ?? process.env.ZYVRAON_ACCESS_TOKEN;
-const url = process.env.VYBASE_API_URL ?? process.env.ZYVRAON_API_URL ?? "https://auth.zyvraone.site";
+const url = process.env.VYBASE_API_URL ?? process.env.ZYVRAON_API_URL ?? "https://api.vybase.in";
 if (!token) {
   console.error("VYBASE_ACCESS_TOKEN is not set. Create one in the Vybase dashboard → Access tokens.");
   process.exit(1);

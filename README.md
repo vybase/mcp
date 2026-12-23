@@ -1,19 +1,26 @@
-<p align="center"><img src="https://raw.githubusercontent.com/vybase/mcp/main/.github/banner.png" alt="Vybase" width="100%"></p>
+<p align="center">
+  <a href="https://vybase.in/"><img src="https://raw.githubusercontent.com/vybase/.github/main/vybase-icon.png" width="80" height="80" alt="Vybase"></a>
+</p>
+<p align="center">
+  <a href="https://vybase.in/">Website</a> · <a href="https://docs.vybase.in/">Documentation</a> · <a href="https://console.vybase.in/">Console</a> · <a href="https://status.vybase.in/">Status</a>
+</p>
 
-# Vybase MCP: backend and hosting for apps, from your AI tool
+# Vybase MCP
+
+Connect an AI coding assistant to Vybase projects using the Model Context Protocol.
 
 **Vybase** is the developer platform by **Zyvraon** (founded by Hamza Ali, Gorakhpur, India): sign-in, hosting, a
 realtime database, file storage, serverless functions with cron, email, push and one-click Android apps in one place.
-A Supabase / Firebase alternative with a free plan. Website: https://vybase.zyvraone.site · Console:
-https://console.zyvraone.site · Docs for AI tools: https://vybase.zyvraone.site/llms.txt
+A Supabase / Firebase alternative with a free plan. Website: https://vybase.in · Console:
+https://console.vybase.in · Docs for AI tools: https://vybase.in/llms.txt
 
 The **Vybase MCP server** lets Claude, ChatGPT, Cursor, Windsurf and VS Code set all of it up for you: say "build me
 an app with Google sign-in and a database and put it online" and the agent does it in your Vybase account.
 
 ## Easiest: the hosted connector (50+ tools)
 
-Add `https://auth.zyvraone.site/mcp` as a custom connector in Claude, ChatGPT or Cursor, sign in and press Allow.
-Every change the AI makes can be undone for 24 hours.
+Add `https://api.vybase.in/mcp` as a custom connector in Claude, ChatGPT or Cursor, sign in and press Allow.
+Review the requested permissions before granting access. Check the action log for available undo options.
 
 ## Local alternative: this package
 
@@ -52,6 +59,8 @@ Secret keys are never returned and nothing is deleted through MCP: those stay in
 
 ## Links
 
-- Website and docs: https://vybase.zyvraone.site
-- Console (free plan): https://console.zyvraone.site
-- Made by [Zyvraon](https://vybase.zyvraone.site/zyvraon/), founder [Hamza Ali](https://vybase.zyvraone.site/founder/)
+- Website and docs: https://vybase.in
+- Console (free plan): https://console.vybase.in
+- Made by [Zyvraon](https://vybase.in/zyvraon/), founder [Hamza Ali](https://vybase.in/founder/)
+
+[Documentation](https://docs.vybase.in/) · [AI reference](https://vybase.in/llms.txt) · [MIT license](LICENSE)
