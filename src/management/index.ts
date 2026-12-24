@@ -66,6 +66,39 @@ export interface DeployFile {
   path: string;
   bytes: Uint8Array;
 }
+export interface VybaseFunction {
+  name: string;
+  access?: "signed_in" | "public" | "secret";
+  [key: string]: unknown;
+}
+export interface FunctionSecret {
+  name: string;
+  [key: string]: unknown;
+}
+export interface FunctionCreateBody {
+  name: string;
+  files: Record<string, string>;
+  entry?: string;
+  message?: string;
+  access?: "signed_in" | "public" | "secret";
+}
+export interface FunctionDeployBody {
+  files: Record<string, string>;
+  entry?: string;
+  message?: string;
+}
+export interface FunctionInvokeRequest {
+  method?: string;
+  path?: string;
+  body?: string;
+}
+export interface FunctionLogsQuery {
+  name?: string;
+  errorsOnly?: boolean;
+  before?: string;
+  limit?: number;
+  logs?: boolean;
+}
 
 async function sha256Hex(bytes: Uint8Array): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", bytes as unknown as ArrayBuffer);
@@ -179,6 +212,52 @@ export function createManagementClient(opts: { url: string; token: string; fetch
       };
       await Promise.all(Array.from({ length: 6 }, worker));
       return call<{ deployment: Deployment }>("POST", `/deployments/${enc(start.deployment.id)}/finalize`).then((r) => r.deployment);
+    },
+    /** Vybase Functions: server code, its versions, logs, secrets, schedules and triggers. */
+    functions: {
+      list: (projectId: string) => call<{ functions: VybaseFunction[] }>("GET", `/projects/${enc(projectId)}/functions`),
+      get: (projectId: string, name: string) => call<{ function: VybaseFunction }>("GET", `/projects/${enc(projectId)}/functions/${enc(name)}`),
+      /** A new function: from source files, a CLI bundle or a template (default "hello"). */
+      create: (projectId: string, body: FunctionCreateBody) =>
+        call<{ function: VybaseFunction }>("POST", `/projects/${enc(projectId)}/functions`, body).then((r) => r.function),
+      update: (projectId: string, name: string, patch: { access?: "signed_in" | "public" | "secret" } & Record<string, unknown>) =>
+        call<{ function: VybaseFunction }>("PATCH", `/projects/${enc(projectId)}/functions/${enc(name)}`, patch).then((r) => r.function),
+      deploy: (projectId: string, name: string, body: FunctionDeployBody) =>
+        call<unknown>("POST", `/projects/${enc(projectId)}/functions/${enc(name)}/deployments`, body),
+      source: (projectId: string, name: string, deploymentId?: string) =>
+        call<unknown>("GET", `/projects/${enc(projectId)}/functions/${enc(name)}/source${deploymentId ? `?deployment=${enc(deploymentId)}` : ""}`),
+      rollback: (projectId: string, name: string, deploymentId: string) =>
+        call<{ function: VybaseFunction }>("POST", `/projects/${enc(projectId)}/functions/${enc(name)}/rollback`, { deployment_id: deploymentId }).then((r) => r.function),
+      pause: (projectId: string, name: string) =>
+        call<{ function: VybaseFunction }>("POST", `/projects/${enc(projectId)}/functions/${enc(name)}/pause`).then((r) => r.function),
+      resume: (projectId: string, name: string) =>
+        call<{ function: VybaseFunction }>("POST", `/projects/${enc(projectId)}/functions/${enc(name)}/resume`).then((r) => r.function),
+      delete: (projectId: string, name: string) => call<void>("DELETE", `/projects/${enc(projectId)}/functions/${enc(name)}`),
+      /** Calls it as the project's server and waits for its logs. */
+      invoke: (projectId: string, name: string, req: FunctionInvokeRequest = {}) =>
+        call<unknown>("POST", `/projects/${enc(projectId)}/functions/${enc(name)}/invoke`, req),
+      logs: (projectId: string, q: FunctionLogsQuery = {}) => {
+        const qs = new URLSearchParams();
+        if (q.name) qs.set("function", q.name);
+        if (q.errorsOnly) qs.set("outcome", "error");
+        if (q.before) qs.set("before", q.before);
+        if (q.limit) qs.set("limit", String(q.limit));
+        if (q.logs !== false) qs.set("logs", "true");
+        return call<unknown>("GET", `/projects/${enc(projectId)}/functions/logs?${qs}`);
+      },
+      templates: (projectId: string) => call<{ templates: unknown[] }>("GET", `/projects/${enc(projectId)}/functions/templates`).then((r) => r.templates),
+      secrets: {
+        list: (projectId: string) => call<{ secrets: FunctionSecret[] }>("GET", `/projects/${enc(projectId)}/functions/secrets`).then((r) => r.secrets),
+        set: (projectId: string, secrets: Record<string, string>) =>
+          call<{ secrets: FunctionSecret[] }>("PUT", `/projects/${enc(projectId)}/functions/secrets`, { secrets }).then((r) => r.secrets),
+        delete: (projectId: string, name: string) => call<void>("DELETE", `/projects/${enc(projectId)}/functions/secrets/${enc(name)}`),
+      },
+      addSchedule: (projectId: string, name: string, schedule: Record<string, unknown>) =>
+        call<{ schedule: unknown }>("POST", `/projects/${enc(projectId)}/functions/${enc(name)}/schedules`, schedule).then((r) => r.schedule),
+      addTrigger: (projectId: string, name: string, trigger: Record<string, unknown>) =>
+        call<{ trigger: unknown }>("POST", `/projects/${enc(projectId)}/functions/${enc(name)}/triggers`, trigger).then((r) => r.trigger),
+      setHooks: (projectId: string, hooks: Record<string, unknown>) =>
+        call<{ hooks: unknown }>("PUT", `/projects/${enc(projectId)}/functions/hooks`, hooks).then((r) => r.hooks),
     },
     logs: (projectId: string, q: { event?: string; limit?: number } = {}) => {
       const qs = new URLSearchParams();

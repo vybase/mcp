@@ -1,6 +1,6 @@
 {
   "name": "@vybase/mcp",
-  "version": "0.1.1",
+  "version": "0.1.0",
   "description": "Connect an AI coding assistant to Vybase projects using the Model Context Protocol.",
   "type": "module",
   "bin": {

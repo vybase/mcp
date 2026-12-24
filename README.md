@@ -17,14 +17,49 @@ https://console.vybase.in · Docs for AI tools: https://vybase.in/llms.txt
 The **Vybase MCP server** lets Claude, ChatGPT, Cursor, Windsurf and VS Code set all of it up for you: say "build me
 an app with Google sign-in and a database and put it online" and the agent does it in your Vybase account.
 
-## Easiest: the hosted connector (50+ tools)
+## Hosted connector (40+ tools)
 
 Add `https://api.vybase.in/mcp` as a custom connector in Claude, ChatGPT or Cursor, sign in and press Allow.
 Review the requested permissions before granting access. Check the action log for available undo options.
 
-## Run locally
+```json
+{
+  "mcpServers": {
+    "vybase": {
+      "url": "https://api.vybase.in/mcp"
+    }
+  }
+}
+```
 
-Install the local server in your project. Set `VYBASE_ACCESS_TOKEN` in your editor's secret settings. Keep the token out of shared configuration.
+Setup details: [docs.vybase.in/ai-mcp](https://docs.vybase.in/ai-mcp).
+
+## Local CLI bridge
+
+Cursor, VS Code, Windsurf and Claude Desktop can run the hosted connector over stdio with the Vybase CLI.
+The bridge uses your saved `vybase login` token or `VYBASE_ACCESS_TOKEN`.
+
+```bash
+npx -y vybase mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "vybase": {
+      "command": "npx",
+      "args": ["-y", "vybase", "mcp"]
+    }
+  }
+}
+```
+
+## This package (21 local tools)
+
+This repository is the local stdio server published at
+[vybase-mcp.tgz](https://docs.vybase.in/downloads/vybase-mcp.tgz). It registers 21 tools for projects,
+sign-in, hosting and functions. Set `VYBASE_ACCESS_TOKEN` in your editor's secret settings. Keep the
+token out of shared configuration.
 
 ```bash
 npm install -D https://docs.vybase.in/downloads/vybase-mcp.tgz
@@ -42,6 +77,8 @@ npm install -D https://docs.vybase.in/downloads/vybase-mcp.tgz
 ```
 
 ## What the tools cover
+
+The hosted connector and CLI bridge expose 40+ tools. This local package implements the 21 tools registered in `src/index.ts`.
 
 | Area | What the AI can do |
 | --- | --- |
