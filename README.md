@@ -22,12 +22,12 @@ an app with Google sign-in and a database and put it online" and the agent does 
 Add `https://api.vybase.in/mcp` as a custom connector in Claude, ChatGPT or Cursor, sign in and press Allow.
 Review the requested permissions before granting access. Check the action log for available undo options.
 
-## Local alternative: this package
+## Run locally
 
-Create a token in the console → Access tokens, then:
+Install the local server in your project. Set `VYBASE_ACCESS_TOKEN` in your editor's secret settings. Keep the token out of shared configuration.
 
 ```bash
-claude mcp add vybase -e VYBASE_ACCESS_TOKEN=zyv_pat_… -- npx -y @vybase/mcp
+npm install -D https://docs.vybase.in/downloads/vybase-mcp.tgz
 ```
 
 ```json
@@ -35,8 +35,7 @@ claude mcp add vybase -e VYBASE_ACCESS_TOKEN=zyv_pat_… -- npx -y @vybase/mcp
   "mcpServers": {
     "vybase": {
       "command": "npx",
-      "args": ["-y", "@vybase/mcp"],
-      "env": { "VYBASE_ACCESS_TOKEN": "zyv_pat_…" }
+      "args": ["--no-install", "vybase-mcp"]
     }
   }
 }
@@ -63,4 +62,4 @@ Secret keys are never returned and nothing is deleted through MCP: those stay in
 - Console (free plan): https://console.vybase.in
 - Made by [Zyvraon](https://vybase.in/zyvraon/), founder [Hamza Ali](https://vybase.in/founder/)
 
-[Documentation](https://docs.vybase.in/) · [AI reference](https://vybase.in/llms.txt) · [MIT license](LICENSE)
+[Download checksums](https://docs.vybase.in/downloads/SHA256SUMS) · [Documentation](https://docs.vybase.in/) · [AI reference](https://vybase.in/llms.txt) · [MIT license](LICENSE)
