@@ -227,4 +227,76 @@ server.registerTool(
   ({ site, days }) => run(() => zyv.sites.analytics(site, days ?? 7)),
 );
 
+// ---- functions ---------------------------------------------------------------------------------
+
+const fnName = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,62}$/).describe("Function name, e.g. ask-ai");
+
+server.registerTool(
+  "list_functions",
+  { title: "Functions", description: "A project's functions: address, access (signed_in/public/secret), version, calls and failures in 24 h, plan limits.", inputSchema: { project_id: projectId } },
+  ({ project_id }) => run(() => zyv.functions.list(project_id)),
+);
+
+server.registerTool(
+  "deploy_function",
+  {
+    title: "Create or deploy a function",
+    description:
+      "Deploy server code: files (path → TypeScript/JavaScript; relative imports work) with an entry (default index.ts). Code: export default async (req: Request, ctx) => Response; ctx.user is the signed-in caller. Node built-ins and fetch only (npm packages: `npx vybase functions deploy`, which bundles locally). Creates the function when it doesn't exist (access default signed_in).",
+    inputSchema: {
+      project_id: projectId,
+      name: fnName,
+      files: z.record(z.string(), z.string()),
+      entry: z.string().optional(),
+      access: z.enum(["signed_in", "public", "secret"]).optional(),
+      message: z.string().max(300).optional(),
+    },
+  },
+  ({ project_id, name, files, entry, access, message }) =>
+    run(async () => {
+      const exists = (await zyv.functions.list(project_id)).functions.some((f) => f.name === name);
+      if (!exists) return zyv.functions.create(project_id, { name, files, entry, message, ...(access ? { access } : {}) });
+      const r = await zyv.functions.deploy(project_id, name, { files, entry, message });
+      if (access) await zyv.functions.update(project_id, name, { access });
+      return r;
+    }),
+);
+
+server.registerTool(
+  "invoke_function",
+  {
+    title: "Call a function (test)",
+    description: "Call a function as the project's server and get its status, body and logs.",
+    inputSchema: {
+      project_id: projectId,
+      name: fnName,
+      method: z.enum(["GET", "POST", "PUT", "PATCH", "DELETE"]).optional(),
+      path: z.string().optional(),
+      body: z.string().optional(),
+    },
+  },
+  ({ project_id, name, method, path, body }) =>
+    run(() => zyv.functions.invoke(project_id, name, { method: method ?? (body !== undefined ? "POST" : "GET"), path: path ?? "", ...(body !== undefined ? { body } : {}) })),
+);
+
+server.registerTool(
+  "function_logs",
+  {
+    title: "Function logs",
+    description: "Recent calls with status, duration, errors and console output.",
+    inputSchema: { project_id: projectId, name: fnName.optional(), errors_only: z.boolean().optional() },
+  },
+  ({ project_id, name, errors_only }) => run(() => zyv.functions.logs(project_id, { name, errorsOnly: errors_only, limit: 20 })),
+);
+
+server.registerTool(
+  "set_function_secrets",
+  {
+    title: "Set function secrets",
+    description: "Save secrets the functions read as process.env.NAME (e.g. OPENAI_API_KEY). Values are encrypted and never shown again.",
+    inputSchema: { project_id: projectId, secrets: z.record(z.string(), z.string()) },
+  },
+  ({ project_id, secrets }) => run(async () => (await zyv.functions.secrets.set(project_id, secrets)).map((s) => s.name)),
+);
+
 await server.connect(new StdioServerTransport());
