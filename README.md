@@ -9,7 +9,7 @@
 
 Connect an AI coding assistant to Vybase projects using the Model Context Protocol.
 
-**Vybase** is the developer platform by **Zyvraon** (founded by Hamza Ali, Gorakhpur, India): sign-in, hosting, a
+**Vybase** is the developer platform by **Zyvraon Terminals Pvt Ltd** (founded by Hamza Ali, Gorakhpur, India): sign-in, hosting, a
 realtime database, file storage, serverless functions with cron, email, push and one-click Android apps in one place.
 A Supabase / Firebase alternative with a free plan. Website: https://vybase.in · Console:
 https://console.vybase.in · Docs for AI tools: https://vybase.in/llms.txt
@@ -97,6 +97,6 @@ Secret keys are never returned and nothing is deleted through MCP: those stay in
 
 - Website and docs: https://vybase.in
 - Console (free plan): https://console.vybase.in
-- Made by [Zyvraon](https://vybase.in/zyvraon/), founder [Hamza Ali](https://vybase.in/founder/)
+- Made by [Zyvraon Terminals Pvt Ltd](https://vybase.in/zyvraon/), founder [Hamza Ali](https://vybase.in/founder/)
 
 [Download checksums](https://docs.vybase.in/downloads/SHA256SUMS) · [Documentation](https://docs.vybase.in/) · [AI reference](https://vybase.in/llms.txt) · [MIT license](LICENSE)
