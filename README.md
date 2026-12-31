@@ -97,6 +97,6 @@ Secret keys are never returned and nothing is deleted through MCP: those stay in
 
 - Website and docs: https://vybase.in
 - Console (free plan): https://console.vybase.in
-- Made by [Vybase Platforms](https://vybase.in/company/), founder [Hamza Ali](https://vybase.in/founder/)
+- Made by [Vybase Platforms](https://vybase.in/zyvraon/), founder [Hamza Ali](https://vybase.in/founder/)
 
 [Download checksums](https://docs.vybase.in/downloads/SHA256SUMS) · [Documentation](https://docs.vybase.in/) · [AI reference](https://vybase.in/llms.txt) · [MIT license](LICENSE)
